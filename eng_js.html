@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sonlarni O‘rganish</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(to right, #6a11cb, #2575fc);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+    }
+    .container {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      text-align: center;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    h1 {
+      color: #333;
+      margin-bottom: 20px;
+    }
+    input {
+      width: 80%;
+      padding: 12px;
+      font-size: 18px;
+      border-radius: 10px;
+      border: 1px solid #ccc;
+      outline: none;
+      text-align: center;
+    }
+    button {
+      margin-top: 15px;
+      padding: 12px 25px;
+      font-size: 18px;
+      border: none;
+      border-radius: 10px;
+      background: #2575fc;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #1a5ed8;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #444;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Sonlarni Eng / Rus tillarda </h1>
+    <input type="number" id="numberInput" placeholder="0 - 1,000,000 oralig‘ida son kiriting">
+    <br>
+    <button onclick="showResult('en')">Ingliz tilida</button>
+    <button onclick="showResult('ru')">Rus tilida</button>
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function numberToWordsEN(num) {
+      const ones = {
+        0: "", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five",
+        6: "six", 7: "seven", 8: "eight", 9: "nine",
+        10: "ten", 11: "eleven", 12: "twelve", 13: "thirteen",
+        14: "fourteen", 15: "fifteen", 16: "sixteen",
+        17: "seventeen", 18: "eighteen", 19: "nineteen"
+      };
+      const tens = {
+        0: "", 2: "twenty", 3: "thirty", 4: "forty", 5: "fifty",
+        6: "sixty", 7: "seventy", 8: "eighty", 9: "ninety"
+      };
+
+      if (num < 0 || num > 1000000) return "Only numbers 0 - 1,000,000!";
+      if (num === 0) return "zero";
+      if (num === 1000000) return "one million";
+
+      let result = "";
+      if (num >= 1000) {
+        let thousands = Math.floor(num / 1000);
+        result += numberToWordsEN(thousands) + " thousand ";
+        num %= 1000;
+      }
+      if (num >= 100) {
+        let hundreds = Math.floor(num / 100);
+        result += ones[hundreds] + " hundred ";
+        num %= 100;
+        if (num > 0) result += "and ";
+      }
+      if (num >= 20) {
+        result += tens[Math.floor(num / 10)] + " ";
+        num %= 10;
+      }
+      if (num > 0) result += ones[num];
+
+      return result.trim();
+    }
+
+    function numberToWordsRU(num) {
+      const ones = {
+        0: "", 1: "один", 2: "два", 3: "три", 4: "четыре", 5: "пять",
+        6: "шесть", 7: "семь", 8: "восемь", 9: "девять",
+        10: "десять", 11: "одиннадцать", 12: "двенадцать",
+        13: "тринадцать", 14: "четырнадцать", 15: "пятнадцать",
+        16: "шестнадцать", 17: "семнадцать", 18: "восемнадцать", 19: "девятнадцать"
+      };
+      const tens = {
+        0: "", 2: "двадцать", 3: "тридцать", 4: "сорок", 5: "пятьдесят",
+        6: "шестьдесят", 7: "семьдесят", 8: "восемьдесят", 9: "девяносто"
+      };
+      const hundreds = {
+        1: "сто", 2: "двести", 3: "триста", 4: "четыреста", 5: "пятьсот",
+        6: "шестьсот", 7: "семьсот", 8: "восемьсот", 9: "девятьсот"
+      };
+
+      if (num < 0 || num > 1000000) return "Только числа от 0 до 1,000,000!";
+      if (num === 0) return "ноль";
+      if (num === 1000000) return "один миллион";
+
+      let result = "";
+      if (num >= 1000) {
+        let thousands = Math.floor(num / 1000);
+        result += numberToWordsRU(thousands) + " тысяч ";
+        num %= 1000;
+      }
+      if (num >= 100) {
+        let hund = Math.floor(num / 100);
+        result += hundreds[hund] + " ";
+        num %= 100;
+      }
+      if (num >= 20) {
+        result += tens[Math.floor(num / 10)] + " ";
+        num %= 10;
+      }
+      if (num > 0) result += ones[num];
+
+      return result.trim();
+    }
+
+    function showResult(lang) {
+      const input = document.getElementById("numberInput").value;
+      const num = parseInt(input);
+      const resultDiv = document.getElementById("result");
+
+      if (isNaN(num)) {
+        resultDiv.textContent = "Iltimos, son kiriting!";
+        return;
+      }
+
+      if (lang === "en") {
+        resultDiv.textContent = numberToWordsEN(num);
+      } else if (lang === "ru") {
+        resultDiv.textContent = numberToWordsRU(num);
+      }
+    }
+  </script>
+</body>
+</html>
